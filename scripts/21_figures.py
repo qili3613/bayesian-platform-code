@@ -24,7 +24,7 @@ def read(path):
         return list(csv.DictReader(f))
 
 METH = [("cc", "Concurrent only", "#000000", "o"),
-        ("period", "Period", "#E69F00", "s"),
+        ("period", "Period adjustment", "#E69F00", "s"),
         ("spline", "Enrolment-time spline", "#CC79A7", "v"),
         ("calnb", "Full borrowing", "#56B4E9", "D"),
         ("w0.5_c0.05_w1", "Robust w 0.5", "#0072B2", "^"),
@@ -52,8 +52,8 @@ a1.spines["left"].set_visible(False); a1.tick_params(axis="y", length=0)
 t = np.linspace(0, 42, 600)
 def rate(t, amp, trend, base=1.5):
     return base * np.exp(amp * np.cos(2 * np.pi * (t - 0.5) / 12) + trend * t / 12)
-a2.plot(t, rate(t, 0.25, -0.07), color="#0072B2", lw=1.4, label="Realistic (amplitude 0.25, trend -0.07 per year)")
-a2.plot(t, rate(t, 0.40, -0.15), color="#D55E00", lw=1.4, ls="--", label="Stress (amplitude 0.40, trend -0.15 per year)")
+a2.plot(t, rate(t, 0.25, -0.07), color="#0072B2", lw=1.4, label="Realistic (amplitude 0.25, trend −0.07 per year)")
+a2.plot(t, rate(t, 0.40, -0.15), color="#D55E00", lw=1.4, ls="--", label="Stress (amplitude 0.40, trend −0.15 per year)")
 a2.axvspan(0, 12, color="#BBBBBB", alpha=0.25, lw=0)
 a2.axvline(12, color="black", lw=0.8, ls="--")
 a2.set_ylabel("Control event rate per year")
@@ -95,7 +95,7 @@ save(fig, "Fig2")
 
 ex = read(os.path.join(RES, "example_results.csv"))
 reps = read(os.path.join(RES, "example_reps_summary.csv"))
-EXM = [("cc", "Concurrent only"), ("period", "Period"), ("spline", "Enrolment-time spline"),
+EXM = [("cc", "Concurrent only"), ("period", "Period adjustment"), ("spline", "Enrolment-time spline"),
        ("calnb_full", "Full borrowing"), ("robust_w0.5", "Robust w 0.5"), ("robust_w0.2", "Robust w 0.2")]
 VER = [("A_as_run", "Version A (as observed)", "#0072B2", "o"), ("B_prepandemic_old", "Version B (pre-pandemic shift)", "#D55E00", "s")]
 fig, (f1, f2) = plt.subplots(1, 2, figsize=(6.8, 3.9), gridspec_kw={"width_ratios": [1.35, 1]})
