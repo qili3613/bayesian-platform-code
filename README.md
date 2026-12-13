@@ -43,5 +43,6 @@ Run every script from the top folder of the repository. The numbers after each c
 | 30 | `Rscript scripts/30_combined_scenarios.R 1000` | 4.4, Supporting Information S7 |
 | 31 | `Rscript scripts/31_summary_combined.R` | 4.4, Supporting Information S7 |
 | 32 | `Rscript scripts/32_restart_exact.R` | 2.2, 2.4, Supporting Information Table S5.4 |
+| 33 | `Rscript scripts/33_eta_posterior_sd.R` | 2.4 |
 
 The case study uses a placebo base rate of 0.737, chosen so that the simulated placebo rate is 1.22 exacerbations per year.

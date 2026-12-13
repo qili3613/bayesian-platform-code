@@ -1,0 +1,11 @@
+source("R/fit_methods.R"); source("R/sim_main.R")
+library(parallel)
+src <- readLines("scripts/01_main_scenarios.R")
+eval(parse(text = src[grep("^real  <-", src):grep("^seed0 <-", src)]))
+res <- do.call(rbind, mclapply(1:100, function(r) {
+  d <- sim_trial2(scen[["R0_real_null"]], seed = 7e6 + r); s <- split_exposure(d)
+  f <- fit_calnb(d, s, pre_sd = 1, full = TRUE)
+  data.frame(rep = r, eta_est = unname(f["pre_est"]), eta_sd = unname(f["pre_se"]))
+}, mc.cores = max(1, detectCores())))
+write.csv(res, "results/eta_posterior_sd.csv", row.names = FALSE)
+print(quantile(res$eta_sd, c(0, 0.5, 1)))
