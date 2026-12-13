@@ -23,7 +23,7 @@ Run every script from the top folder of the repository. The numbers after each c
 | 1 | `Rscript scripts/01_main_scenarios.R 1000` | 4.1, Supporting Information S6 |
 | 2 | `Rscript scripts/02_spline_variants.R 1000` | 4.1, Supporting Information S6 |
 | 3 | `Rscript scripts/03_false_positive_check.R 4000` | 4.1, Supporting Information S3 |
-| 4 | `Rscript scripts/04_prior_tuning.R tune 1000` and `Rscript scripts/04_prior_tuning.R valid 1000` | 2.4, 4.2, Supporting Information S1 |
+| 4 | `Rscript scripts/04_prior_tuning.R tune 1000` (first tuning set) and `Rscript scripts/04_prior_tuning.R valid 1000` (second selection set, used to choose the prior and not an independent validation) | 2.4, 4.2, Supporting Information S1 |
 | 5 | `Rscript scripts/05_adaptive_designs.R 1000` | 4.2, Supporting Information S2 |
 | 6 | `Rscript scripts/06_small_trials.R 1000 3000` (needs step 5) | 4.2, Supporting Information S2 |
 | 7 | `Rscript scripts/07_overdispersion_region.R 1000` | 4.2, Supporting Information S3 and S4 |
